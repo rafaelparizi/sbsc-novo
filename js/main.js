@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const lb = document.querySelector(".lightbox");
   if (lb) {
-    const lbImg = lb.querySelector("img");
+    const lbImg = lb.querySelector(".lb-foto") || lb.querySelector("img");
     document.querySelectorAll(".galeria-trilho button").forEach((b) =>
       b.addEventListener("click", () => {
         const img = b.querySelector("img");
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
       })
     );
     const fechar = () => lb.classList.remove("aberto");
-    lb.addEventListener("click", (e) => { if (e.target !== lbImg) fechar(); });
+    lb.addEventListener("click", (e) => { if (e.target !== lbImg && !e.target.closest(".lb-moldura")) fechar(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
   }
 

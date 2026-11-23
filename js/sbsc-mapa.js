@@ -98,7 +98,7 @@ E.forEach((e, i) => {
   const cities = new Set(real.filter(e => e.c).map(e => e.c));
   const ufs = new Set(real.filter(e => e.c).map(e => e.uf));
   const co = ["MT", "MS", "GO", "DF"].some(u => ufs.has(u));
-  $("subList").textContent = `Até 2026 foram ${real.length} edições numeradas (I WCSCW a ${real[real.length - 1].ed}), em ${cities.size} cidades de ${ufs.size} estados${co ? "" : ", e o evento ainda não chegou ao Centro-Oeste"}. À parte dessa numeração, a CESC realizou ${WCO_ANOS.length} edições do WCO (${WCO_ANOS[0]} a ${WCO_ANOS[WCO_ANOS.length - 1]}). Toque em uma edição para vê-la no mapa.`;
+  $("subList").textContent = `Até 2026 foram ${real.length} edições numeradas (I WCSCW a ${real[real.length - 1].ed}), em ${cities.size} cidades de ${ufs.size} estados${co ? "" : ", e o evento ainda não chegou ao Centro-Oeste"}. Além disso, a CESC realizou ${WCO_ANOS.length} edições do WCO (Workshop de Colaboração Online), de ${WCO_ANOS[0]} a ${WCO_ANOS[WCO_ANOS.length - 1]}. Toque em uma edição para vê-la no mapa.`;
 }
 
 function arcPath(a, b, i) {

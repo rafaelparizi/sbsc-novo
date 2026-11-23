@@ -258,3 +258,24 @@
 .ha-txt small { font-weight: 700; font-size: 13px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .homenageado { scroll-margin-top: 110px; }
 .homenageado:target { box-shadow: 0 0 0 3px #07a4d3, 0 20px 40px rgba(3, 31, 76, .14); transition: box-shadow .4s; }
+
+/* Lightbox: moldura no estilo do site, com a logo da CESC */
+.lightbox .lb-moldura {
+  margin: 0; position: relative; background: var(--grad); border-radius: 22px;
+  padding: 74px 18px 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  max-width: min(1200px, 94vw);
+}
+.lightbox .lb-moldura::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px 160px at 100% 0%, rgba(255, 255, 255, .18), transparent 70%);
+}
+.lightbox .lb-logo { position: absolute; top: 18px; left: 22px; height: 40px; width: auto; max-height: none; border-radius: 0; }
+.lightbox .lb-foto {
+  display: block; max-width: 100%; max-height: calc(88vh - 92px); width: auto; height: auto;
+  border-radius: 12px; border: 3px solid rgba(255, 255, 255, .9); background: #0a1f44;
+}
+@media (max-width: 600px) {
+  .lightbox { padding: 12px; }
+  .lightbox .lb-moldura { padding: 56px 10px 10px; border-radius: 16px; }
+  .lightbox .lb-logo { top: 14px; left: 14px; height: 30px; }
+}
